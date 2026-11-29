@@ -312,6 +312,8 @@ export default function App() {
   const [selectedPlaylistId, setSelectedPlaylistId] = useState<string>(() => {
     return localStorage.getItem(PLAYLIST_KEY) || "";
   });
+  const selectedPlaylistIdRef = useRef(selectedPlaylistId);
+  const selectedSourceRef = useRef<LibrarySource>(selectedSource);
   const [layoutMode, setLayoutMode] = useState<LayoutMode>(() => {
     const raw = localStorage.getItem(LAYOUT_KEY);
     return raw === "grid" ? "grid" : "drag";
@@ -362,8 +364,8 @@ export default function App() {
   };
 
   const loadFromSpotify = useCallback(
-    async (sourceOverride?: LibrarySource) => {
-      const source = sourceOverride ?? selectedSource;
+    async (sourceOverride?: LibrarySource, playlistIdOverride?: string) => {
+      const source = sourceOverride ?? selectedSourceRef.current;
       setLoading(true);
       setStatus(null);
       try {
@@ -391,7 +393,7 @@ export default function App() {
             return;
           }
 
-          let playlistId = selectedPlaylistId;
+          let playlistId = playlistIdOverride ?? selectedPlaylistIdRef.current;
           if (
             !playlistId ||
             !pl.some((p: SpotifyPlaylist) => p.id === playlistId)
@@ -404,6 +406,7 @@ export default function App() {
             return;
           }
 
+          setSelectedPlaylistId(playlistId);
           list = await fetchPlaylistAlbumCovers(token, playlistId);
         }
 
@@ -422,7 +425,7 @@ export default function App() {
         setLoading(false);
       }
     },
-    [selectedPlaylistId, selectedSource],
+    [],
   );
 
   const loadFromPaintingSearch = useCallback(async (query: string) => {
@@ -483,6 +486,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    selectedSourceRef.current = selectedSource;
     localStorage.setItem(SOURCE_KEY, selectedSource);
   }, [selectedSource]);
 
@@ -520,6 +524,7 @@ export default function App() {
   ]);
 
   useEffect(() => {
+    selectedPlaylistIdRef.current = selectedPlaylistId;
     if (selectedPlaylistId) {
       localStorage.setItem(PLAYLIST_KEY, selectedPlaylistId);
     }
@@ -730,7 +735,10 @@ export default function App() {
       void loadFromPaintingSearch(pickerSearchQuery);
       return;
     }
-    void loadFromSpotify(chosenSource);
+    void loadFromSpotify(
+      chosenSource,
+      chosenSource === "playlist" ? selectedPlaylistId : undefined,
+    );
   };
 
   const onSourcePickerSubmit = (e: FormEvent) => {
