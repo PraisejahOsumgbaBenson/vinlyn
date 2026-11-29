@@ -301,7 +301,7 @@ export default function App() {
   );
   const [playlists, setPlaylists] = useState<SpotifyPlaylist[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
-  const [pickerSearchQuery, setPickerSearchQuery] = useState("painting");
+  const [pickerSearchQuery, setPickerSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<AlbumCover[] | null>(null);
   const [searchLoading, setSearchLoading] = useState(false);
   const [activeAlbum, setActiveAlbum] = useState<AlbumCover | null>(null);
@@ -693,8 +693,6 @@ export default function App() {
   };
 
   const onSourceConfirm = () => {
-    resumeSfx();
-    getSfx().playConfirm();
     const chosenSource = pickerSource;
     setGalleryScope("all");
     setSearchQuery("");

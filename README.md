@@ -12,7 +12,7 @@ An interactive, gesture-driven digital art gallery that transforms how you brows
 
 - **3D Card Stack Gallery** — Drag through a perspective-warped stack of artwork cards with momentum-based scrolling and smooth easing animations
 - **Hand Gesture Controls** — Enable camera-based hand tracking (via MediaPipe) to scroll and select artworks without touching the screen
-- **Spatial Audio Feedback** — Subtle Web Audio API sound effects for taps, drags, hovers, and gallery reveals
+- **Spatial Audio Feedback**: subtle Web Audio API sounds for taps, drags, hovers, and gallery reveals, with a quiet Load action
 - **Artwork Detail Pages** — Deep-dive into individual pieces with artist info, medium, dimensions, historical context, and auto-extracted color palettes
 - **Favorites & Collections** — Save artworks to favorites, create named collections, and manage them from the gallery view
 - **Dual Layout Modes** — Switch between the immersive drag view and a traditional grid layout
